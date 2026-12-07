@@ -29,6 +29,13 @@ func _on_create_pressed() -> void:
 		SCENE_TYPE.ANIMATION_PLAYER:
 			SceneHandler.create_tscn_file(data_path, anim, export_loop, export_fps);
 			
+@export_group("shader")
+
+@export var atlas_shader:ShaderMaterial:
+	set(value):
+		atlas_shader = value;
+		_update_shader();
+		
 var atlasTexture:AtlasTexture = AtlasTexture.new();
 
 @export_group("animation path", "")
@@ -192,7 +199,6 @@ func convert_xml():
 			if !animations.has(anim_name):
 				animations.append(anim_name);
 				
-
 func convert_txt() -> void:
 	var file = FileAccess.open(data_path, FileAccess.READ)
 	
@@ -508,4 +514,37 @@ func get_rect():
 		pos -= size / 2.0;
 		
 	return Rect2(pos, size);
+	
+func get_local_rect():
+	if animations.is_empty():
+		return Rect2();
+		
+	var currentFrame = get_frame_info(animations[animation]);
+	var size = Vector2(
+		currentFrame["frameWidth"],
+		currentFrame["frameHeight"]
+	);
+	
+	var pos = offset;
+	
+	if sprite_centered:
+		if center_mode == 0:
+			pos -= size / 2.0;
+			
+		else:
+			pos -= Vector2(
+				currentFrame["width"],
+				currentFrame["height"]
+			) / 2.0;
+			
+			pos += Vector2(
+				currentFrame["frameX"],
+				currentFrame["frameY"]
+			);
+			
+	return Rect2(pos, size);
+	
+func _update_shader():
+	material = atlas_shader;
+	queue_redraw();
 	

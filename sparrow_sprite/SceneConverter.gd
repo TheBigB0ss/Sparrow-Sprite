@@ -247,8 +247,8 @@ static func _read_json(path):
 				)
 			);
 			
-			margin.size.x = maxf(margin.size.x, absf(margin.position.x))
-			margin.size.y = maxf(margin.size.y, absf(margin.position.y))
+			margin.size.x = maxf(margin.size.x, absf(margin.position.x));
+			margin.size.y = maxf(margin.size.y, absf(margin.position.y));
 			
 			result[anim_name].append({
 				"region": Rect2(int(rect.get("x", 0)), int(rect.get("y", 0)), int(rect.get("w", 0)), int(rect.get("h", 0))),
